@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About | Girls Collection</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --gold-soft: #d4b483;
+      --gold-soft-dark: #b89b5e;
+      --bg-cream: #fffdf8;
+      --text-main: #222;
+      --text-muted: #777;
+      --border-light: #eee2cf;
+    }
+
+    body {
+      font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-main);
+      line-height: 1.8;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    /* NAV */
+    nav {
+      width: 100%;
+      background-color: rgba(255, 253, 248, 0.96);
+      backdrop-filter: blur(10px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 32px;
+      border-bottom: 1px solid var(--border-light);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-size: 18px;
+      color: var(--gold-soft-dark);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 0;
+      height: 1px;
+      background: var(--gold-soft-dark);
+      transition: width 0.25s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .menu-icon {
+      display: none;
+      font-size: 24px;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    .menu-icon.active {
+      transform: rotate(90deg);
+    }
+
+    /* BANNER */
+    .image {
+      width: 100%;
+      height: 260px;
+      background: url('page.jpg') center/cover no-repeat;
+      margin-bottom: 40px;
+      filter: brightness(92%);
+      position: relative;
+    }
+
+    .image::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, rgba(0,0,0,0.22), transparent 55%);
+    }
+
+    .banner-text {
+      position: absolute;
+      bottom: 24px;
+      left: 32px;
+      color: white;
+      z-index: 2;
+    }
+
+    .banner-text h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      letter-spacing: 2px;
+      margin-bottom: 4px;
+    }
+
+    .banner-text p {
+      font-size: 0.9rem;
+      opacity: 0.85;
+    }
+
+    /* CONTENT */
+    .container {
+      max-width: 900px;
+      margin: 0 auto 80px;
+      padding: 0 20px;
+      text-align: left;
+    }
+
+    .section-label {
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      text-align: left;
+    }
+
+    .title-main {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2em;
+      letter-spacing: 1px;
+      margin-bottom: 18px;
+    }
+
+    p {
+      font-size: 0.97em;
+      color: #444;
+      margin-bottom: 18px;
+    }
+
+    .mm {
+      font-family: "Noto Sans Myanmar", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 1em;
+      color: #555;
+      margin-bottom: 22px;
+      line-height: 2;
+    }
+
+    .about-box {
+      margin-top: 20px;
+      padding: 22px 20px;
+      border-radius: 18px;
+      background: #fffaf2;
+      border: 1px solid var(--border-light);
+    }
+
+    .about-box h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3em;
+      margin-bottom: 10px;
+    }
+
+    .about-meta {
+      margin-top: 8px;
+      font-size: 0.85em;
+      color: var(--text-muted);
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 12px;
+      color: #888;
+      border-top: 1px solid var(--border-light);
+      background-color: #fffaf2;
+      margin-top: 40px;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      nav { padding: 12px 18px; }
+
+      .menu-icon { display: block; }
+
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 58px;
+        left: 0;
+        width: 100%;
+        background-color: rgba(255,253,248,0.98);
+        border-top: 1px solid var(--border-light);
+        padding: 18px 0 22px;
+        gap: 18px;
+        text-align: center;
+      }
+
+      .nav-links.show { display: flex; }
+
+      .image {
+        height: 220px;
+      }
+
+      .banner-text {
+        left: 18px;
+        bottom: 18px;
+      }
+
+      .banner-text h1 {
+        font-size: 1.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">Girls Collection</div>
+    <div class="menu-icon" id="menuIcon" onclick="toggleMenu()">☰</div>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="catalog.html">Catalog</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </nav>
+
+  <div class="image">
+    <div class="banner-text">
+      <h1>Our Story</h1>
+      <p>From Tun Shop physical store to Girls Collection online family.</p>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="section-label">About</div>
+    <div class="title-main">Girl’s Collection Journey</div>
+
+    <p class="mm">
+      ကျွန်မတို့ Girl’s Collection ကို ၂၀၀၀ ခုနှစ်မှ Tun အထည်ဆိုင် လက်လီလက်ကား physical store လေးမှ စတင်ခဲ့ပြီး ၊
+      ၂၀၂၀ ခုနှစ်မှစ၍ Online Preorder ပုံစံဖြင့် Foreign Brands တွေကို စတင်ရောင်းချခဲ့ပါတယ်။
+    </p>
+
+    <p class="mm">
+      ဆိုင်စတင်ခဲ့ချိန်မှ အားပေးခဲ့သူတယောက်ချင်းစီကို Girl’s Collection Family မှ အထူးကျေးဇူးတင်ရှိပါတယ်ရှင်။
+    </p>
+
+    <div class="about-box">
+      <h3>What We Believe</h3>
+      <p>
+        We believe every girl deserves outfits that feel special — whether it’s a casual cardigan set,
+        jean color heels for daily wear, or a signature Qipao for festivals and events.
+      </p>
+      <p>
+        Girl’s Collection curates foreign brands and unique pieces that match both comfort and style,
+        so you can enjoy quality looks without losing your own personality.
+      </p>
+      <div class="about-meta">
+        Since 2000 · Tun Shop → Girls Collection Online Preorder
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2025 Girls Collection — All Rights Reserved.
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      const menu = document.getElementById("navLinks");
+      const icon = document.getElementById("menuIcon");
+      menu.classList.toggle("show");
+      icon.classList.toggle("active");
+    }
+  </script>
+
+</body>
+</html>

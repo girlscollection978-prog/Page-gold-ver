@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Girls Collection Admin</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      background: #f5f3ef;
+      color: #222;
+      padding: 14px;
+    }
+
+    h1 {
+      font-size: 18px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .subtitle {
+      font-size: 12px;
+      color: #777;
+      margin-bottom: 14px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+
+    .card {
+      background: #fffdf8;
+      border-radius: 14px;
+      border: 1px solid #e4dcc5;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.05);
+      padding: 12px 14px 14px;
+    }
+
+    .card h2 {
+      font-size: 14px;
+      font-weight: 600;
+      color: #b89b5e;
+      margin-bottom: 8px;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      margin-bottom: 3px;
+      color: #555;
+    }
+
+    input[type="text"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 6px 8px;
+      border-radius: 9px;
+      border: 1px solid #d8d0ba;
+      background: #fffcf4;
+      font-size: 13px;
+      margin-bottom: 7px;
+    }
+
+    textarea {
+      min-height: 60px;
+      resize: vertical;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 12px;
+      font-size: 12px;
+      border-radius: 999px;
+      border: 1px solid #b89b5e;
+      background: linear-gradient(120deg, #fdf8ee, #fffdf8);
+      cursor: pointer;
+      color: #5a4a2e;
+      transition: 0.2s;
+      margin-right: 6px;
+      margin-top: 4px;
+    }
+
+    .btn:hover {
+      background: #b89b5e;
+      color: #fff;
+    }
+
+    .btn-ghost {
+      border-color: transparent;
+      background: transparent;
+      color: #777;
+    }
+    .btn-ghost:hover {
+      background: #f1e7d5;
+      color: #333;
+    }
+
+    .btn-danger {
+      border-color: #b85e5e;
+      color: #b85e5e;
+      background: #fff5f5;
+    }
+    .btn-danger:hover {
+      background: #b85e5e;
+      color: #fff;
+    }
+
+    .product-list {
+      max-height: 520px;
+      overflow-y: auto;
+      border-top: 1px solid #eee1c8;
+      margin-top: 4px;
+      padding-top: 4px;
+    }
+
+    .product-item {
+      padding: 6px 6px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      margin-bottom: 4px;
+    }
+
+    .product-item.active {
+      border-color: #d1b881;
+      background: #fff7ea;
+    }
+
+    .product-item-name {
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .product-item-meta {
+      font-size: 11px;
+      color: #777;
+    }
+
+    .colors-container {
+      border: 1px dashed #e0d4b8;
+      border-radius: 9px;
+      padding: 6px 6px 4px;
+      background: #fffaf0;
+      margin-bottom: 7px;
+      max-height: 180px;
+      overflow-y: auto;
+    }
+
+    .color-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      align-items: center;
+      margin-bottom: 5px;
+    }
+
+    .color-row input[type="text"] {
+      flex: 1 1 120px;
+      margin-bottom: 0;
+    }
+
+    .color-row input[type="color"] {
+      width: 40px;
+      height: 26px;
+      padding: 0;
+      border-radius: 999px;
+      border: 1px solid #d8d0ba;
+      background: transparent;
+    }
+
+    .color-row .img-prefix {
+      font-size: 11px;
+      color: #888;
+    }
+
+    .color-row .btn-small {
+      padding: 2px 8px;
+      font-size: 11px;
+    }
+
+    .hint {
+      font-size: 11px;
+      color: #999;
+      margin-bottom: 5px;
+    }
+
+    .small {
+      font-size: 11px;
+      color: #777;
+      margin-top: 4px;
+    }
+
+    /* Login overlay */
+    #loginOverlay {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at top, #f9e7c8, #111);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+    }
+
+    .login-box {
+      background: rgba(17,17,17,0.92);
+      padding: 22px 22px 18px;
+      border-radius: 16px;
+      max-width: 300px;
+      width: 90%;
+      color: #f5f3ef;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.5);
+    }
+
+    .login-box h2 {
+      font-size: 16px;
+      margin-bottom: 4px;
+    }
+
+    .login-box p {
+      font-size: 12px;
+      color: #c5bbaa;
+      margin-bottom: 10px;
+    }
+
+    .login-box input {
+      width: 100%;
+      padding: 7px 9px;
+      border-radius: 999px;
+      border: 1px solid #444;
+      background: #181818;
+      color: #f5f3ef;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+
+    .login-box button {
+      width: 100%;
+      padding: 7px 9px;
+      border-radius: 999px;
+      border: 1px solid #d8b27c;
+      background: linear-gradient(120deg, #f2c98d, #d3a668);
+      color: #111;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .login-error {
+      font-size: 11px;
+      color: #ffb4b4;
+      min-height: 14px;
+      margin-top: 2px;
+    }
+
+    @media (max-width: 820px) {
+      .layout { grid-template-columns: minmax(0,1fr); }
+    }
+  </style>
+</head>
+<body>
+  <!-- PASSWORD OVERLAY -->
+  <div id="loginOverlay">
+    <div class="login-box">
+      <h2>Girls Collection Admin</h2>
+      <p>Enter admin password.</p>
+      <input type="password" id="passwordInput" placeholder="Admin password" />
+      <button id="loginBtn">Enter</button>
+      <div id="loginError" class="login-error"></div>
+      <p class="small" style="opacity:0.7; margin-top:6px;">
+        Change password inside <code>admin.html</code> (search for <code>ADMIN_PASSWORD</code>).
+      </p>
+    </div>
+  </div>
+
+  <h1>Girls Collection Admin</h1>
+  <div class="subtitle">
+    Completely offline. Edit products and save directly into <code>products.js</code>.
+  </div>
+
+  <div class="layout">
+    <!-- LEFT: product list -->
+    <div class="card">
+      <h2>Products</h2>
+      <button class="btn btn-ghost" id="newProductBtn">+ New Product</button>
+      <div id="productCount" class="small"></div>
+      <div id="productList" class="product-list"></div>
+    </div>
+
+    <!-- RIGHT: edit form -->
+    <div class="card">
+      <h2 id="formTitle">Product Details</h2>
+      <form id="productForm">
+        <label for="name">Name</label>
+        <input type="text" id="name" />
+
+        <label for="category">Category</label>
+        <select id="category">
+          <option value="apparel">Apparel</option>
+          <option value="shoes">Shoes</option>
+          <option value="queen">Queen Accessories</option>
+          <option value="signature">Signature</option>
+        </select>
+
+        <label for="details">Description</label>
+        <textarea id="details"></textarea>
+
+        <p class="hint">
+          Images must be in your <strong>product-images</strong> folder.  
+          Here you only type the file name for each color (for example: <code>Qipao Dress Red.jpg</code>).
+        </p>
+
+        <label>Colors (one image per color)</label>
+        <div id="colorsContainer" class="colors-container"></div>
+        <button type="button" class="btn btn-ghost" id="addColorBtn">+ Add Color</button>
+
+        <div style="margin-top:10px;">
+          <button type="button" class="btn" id="saveBtn">Save (write to products.js)</button>
+          <button type="button" class="btn btn-danger" id="deleteBtn">Delete</button>
+          <button type="button" class="btn btn-ghost" id="clearBtn">Clear Form</button>
+        </div>
+      </form>
+
+      <p class="small">
+        When you click <strong>Save</strong>, this desktop app rewrites <code>products.js</code>  
+        using the same format your catalog uses.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    // ---------- Electron / Node imports ----------
+    const fs = require("fs");
+    const path = require("path");
+
+    // adjust if your products.js has a different name
+    const PRODUCTS_PATH = path.join(__dirname, "products.js");
+
+    // password
+    const ADMIN_PASSWORD = "girls2025";
+
+    // ---------- Password overlay ----------
+    const loginOverlay = document.getElementById("loginOverlay");
+    const passwordInput = document.getElementById("passwordInput");
+    const loginBtn = document.getElementById("loginBtn");
+    const loginError = document.getElementById("loginError");
+
+    function attemptLogin() {
+      const val = passwordInput.value.trim();
+      if (val === ADMIN_PASSWORD) {
+        loginOverlay.style.display = "none";
+        passwordInput.value = "";
+        loginError.textContent = "";
+      } else {
+        loginError.textContent = "Incorrect password.";
+      }
+    }
+
+    loginBtn.addEventListener("click", attemptLogin);
+    passwordInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        attemptLogin();
+      }
+    });
+
+    // ---------- Data & loading ----------
+    let products = [];
+    let currentIndex = null;
+
+    function loadProductsFile() {
+      delete require.cache[require.resolve("./products.js")];
+      const loaded = require("./products.js"); // thanks to module.exports line
+      products = Array.isArray(loaded) ? loaded : [];
+    }
+
+    function saveProductsFile() {
+      const header = "const products = ";
+      const footer = ";\n\nif (typeof module !== \"undefined\") module.exports = products;\n";
+      const json = JSON.stringify(products, null, 2);
+      fs.writeFileSync(PRODUCTS_PATH, header + json + footer, "utf8");
+      alert("Saved to products.js");
+      renderList();
+    }
+
+    // ---------- UI helpers ----------
+    const productListEl = document.getElementById("productList");
+    const productCountEl = document.getElementById("productCount");
+    const newProductBtn = document.getElementById("newProductBtn");
+    const formTitle = document.getElementById("formTitle");
+    const nameInput = document.getElementById("name");
+    const categorySelect = document.getElementById("category");
+    const detailsInput = document.getElementById("details");
+    const colorsContainer = document.getElementById("colorsContainer");
+    const addColorBtn = document.getElementById("addColorBtn");
+    const saveBtn = document.getElementById("saveBtn");
+    const deleteBtn = document.getElementById("deleteBtn");
+    const clearBtn = document.getElementById("clearBtn");
+
+    function renderList() {
+      productListEl.innerHTML = "";
+      productCountEl.textContent = products.length + " products";
+
+      products.forEach((p, index) => {
+        const item = document.createElement("div");
+        item.className = "product-item" + (index === currentIndex ? " active" : "");
+        item.addEventListener("click", () => {
+          currentIndex = index;
+          fillFormFromProduct(products[index]);
+          renderList();
+        });
+
+        const nameEl = document.createElement("div");
+        nameEl.className = "product-item-name";
+        nameEl.textContent = p.name || "(no name)";
+
+        const metaEl = document.createElement("div");
+        metaEl.className = "product-item-meta";
+        const catLabel =
+          p.category === "queen"
+            ? "Queen Accessories"
+            : (p.category || "").charAt(0).toUpperCase() + (p.category || "").slice(1);
+        metaEl.textContent = catLabel + " • " + (p.details || "").slice(0, 40);
+
+        item.appendChild(nameEl);
+        item.appendChild(metaEl);
+        productListEl.appendChild(item);
+      });
+    }
+
+    function clearForm() {
+      currentIndex = null;
+      formTitle.textContent = "New Product";
+      nameInput.value = "";
+      categorySelect.value = "apparel";
+      detailsInput.value = "";
+      colorsContainer.innerHTML = "";
+      addColorRow(); // start with one
+      renderList();
+    }
+
+    function addColorRow(colorObj) {
+      const row = document.createElement("div");
+      row.className = "color-row";
+
+      const name = document.createElement("input");
+      name.type = "text";
+      name.placeholder = "Color name (e.g. Red)";
+      name.classList.add("color-name");
+      name.value = (colorObj && colorObj.name) || "";
+
+      const swatch = document.createElement("input");
+      swatch.type = "color";
+      swatch.classList.add("color-code");
+      swatch.value = (colorObj && colorObj.code) || "#000000";
+
+      const prefix = document.createElement("span");
+      prefix.className = "img-prefix";
+      prefix.textContent = "product-images/";
+
+      const fileName = document.createElement("input");
+      fileName.type = "text";
+      fileName.placeholder = "Image file name (e.g. Qipao Dress Red.jpg)";
+      fileName.classList.add("color-image");
+      if (colorObj && colorObj.image) {
+        // strip prefix if present
+        const img = colorObj.image;
+        fileName.value = img.startsWith("product-images/") ? img.slice("product-images/".length) : img;
+      }
+
+      const removeBtn = document.createElement("button");
+      removeBtn.type = "button";
+      removeBtn.textContent = "×";
+      removeBtn.className = "btn btn-ghost btn-small";
+      removeBtn.style.padding = "2px 8px";
+      removeBtn.addEventListener("click", () => row.remove());
+
+      row.appendChild(name);
+      row.appendChild(swatch);
+      row.appendChild(prefix);
+      row.appendChild(fileName);
+      row.appendChild(removeBtn);
+      colorsContainer.appendChild(row);
+    }
+
+    function fillFormFromProduct(p) {
+      formTitle.textContent = "Editing: " + (p.name || "(no name)");
+      nameInput.value = p.name || "";
+      categorySelect.value = p.category || "apparel";
+      detailsInput.value = p.details || "";
+
+      colorsContainer.innerHTML = "";
+      if (Array.isArray(p.colors) && p.colors.length) {
+        p.colors.forEach(c => addColorRow(c));
+      } else {
+        addColorRow();
+      }
+    }
+
+    function buildProductFromForm() {
+      const name = nameInput.value.trim();
+      const category = categorySelect.value;
+      const details = detailsInput.value.trim();
+
+      if (!name) {
+        alert("Please enter product name.");
+        return null;
+      }
+
+      const colorRows = Array.from(colorsContainer.querySelectorAll(".color-row"));
+      if (!colorRows.length) {
+        alert("Add at least one color.");
+        return null;
+      }
+
+      const colors = [];
+      for (const row of colorRows) {
+        const cname = row.querySelector(".color-name").value.trim() || "Color";
+        const ccode = row.querySelector(".color-code").value || "#000000";
+        const fileName = row.querySelector(".color-image").value.trim();
+
+        if (!fileName) {
+          alert("Each color needs an image file name.");
+          return null;
+        }
+
+        colors.push({
+          name: cname,
+          code: ccode,
+          image: "product-images/" + fileName
+        });
+      }
+
+      // main image = first color image
+      const mainImage = colors[0].image;
+
+      return {
+        name,
+        image: mainImage,
+        category,
+        details,
+        colors
+      };
+    }
+
+    // ---------- Event wiring ----------
+    newProductBtn.addEventListener("click", clearForm);
+
+    addColorBtn.addEventListener("click", () => addColorRow());
+
+    clearBtn.addEventListener("click", clearForm);
+
+    saveBtn.addEventListener("click", () => {
+      const prod = buildProductFromForm();
+      if (!prod) return;
+
+      if (currentIndex === null) {
+        products.push(prod);
+        currentIndex = products.length - 1;
+      } else {
+        products[currentIndex] = prod;
+      }
+
+      saveProductsFile();
+      renderList();
+    });
+
+    deleteBtn.addEventListener("click", () => {
+      if (currentIndex === null) {
+        alert("No product selected.");
+        return;
+      }
+      if (!confirm("Delete this product?")) return;
+      products.splice(currentIndex, 1);
+      currentIndex = null;
+      saveProductsFile();
+      clearForm();
+    });
+
+    // ---------- Init ----------
+    loadProductsFile();
+    renderList();
+    clearForm();  // sets form to new product mode
+  </script>
+</body>
+</html>

@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catalog | Girls Collection</title>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      background-color: #fffdf8;
+      color: #111;
+      line-height: 1.8;
+    }
+
+    nav {
+      width: 100%;
+      background-color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 30px;
+      border-bottom: 1px solid #eee;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-weight: bold;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-size: 16px;
+      color: #b89b5e;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 40px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #111;
+      font-size: 14px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #b89b5e;
+    }
+
+    .header {
+      text-align: center;
+      padding: 60px 20px 20px;
+    }
+
+    .header h1 {
+      font-size: 2.4em;
+      letter-spacing: 3px;
+      color: #b89b5e;
+    }
+
+    .filters {
+      text-align: center;
+      margin: 40px 0;
+    }
+
+    .filters button {
+      background: none;
+      border: 1px solid #d4b483;
+      color: #111;
+      padding: 10px 25px;
+      margin: 5px 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .filters button.active,
+    .filters button:hover {
+      background-color: #b89b5e;
+      color: white;
+    }
+
+    .catalog {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 25px;
+      padding: 0 30px 60px;
+      justify-items: center;
+    }
+
+    .product {
+      text-align: center;
+      border: 1px solid #eee;
+      border-radius: 10px;
+      padding: 15px;
+      background-color: white;
+      transition: 0.3s;
+    }
+
+    .product img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .colors {
+      display: flex;
+      justify-content: center;
+      margin-top: 10px;
+      gap: 8px;
+    }
+
+    .colors span {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1px solid #ccc;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .colors span.active {
+      border: 2px solid #b89b5e;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 12px;
+      color: #666;
+      border-top: 1px solid #eee;
+    }
+
+    /* Modal */
+    #imageModal {
+      display: none;
+      position: fixed;
+      z-index: 500;
+      left: 0; top: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.7);
+      justify-content: center;
+      align-items: center;
+    }
+
+    #imageModal img {
+      max-width: 85%;
+      max-height: 85%;
+      border-radius: 10px;
+    }
+
+    #imageModal span {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      font-size: 40px;
+      color: white;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <div class="logo">Girls Collection</div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="catalog.html">Catalog</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </nav>
+
+  <div class="header">
+    <h1>Catalog For Our Products</h1>
+    <p>Explore our curated selections.</p>
+  </div>
+
+  <div class="filters">
+    <button class="active" data-category="all">All</button>
+    <button data-category="apparel">Apparel</button>
+    <button data-category="shoes">Shoes</button>
+    <button data-category="queen">Queen Accessories</button>
+    <button data-category="signature">Signature</button>
+  </div>
+
+  <div class="catalog" id="catalog"></div>
+
+  <footer>&copy; 2025 Girls Collection — All Rights Reserved.</footer>
+
+  <!-- Modal -->
+  <div id="imageModal">
+    <span id="closeModal">&times;</span>
+    <img id="modalImg">
+  </div>
+
+  <script src="products.js"></script>
+
+  <script>
+    const catalog = document.getElementById("catalog");
+
+    function loadCatalog() {
+      catalog.innerHTML = "";
+
+      products.forEach(p => {
+        const item = document.createElement("div");
+        item.className = "product";
+        item.dataset.category = p.category;
+
+        const img = document.createElement("img");
+        img.src = p.image;
+        img.addEventListener("click", () => openModal(img.src));
+
+        const name = document.createElement("p");
+        name.textContent = p.name;
+
+        const desc = document.createElement("p");
+        desc.style.color = "#777";
+        desc.style.fontSize = "0.9em";
+        desc.textContent = p.details;
+
+        const colors = document.createElement("div");
+        colors.className = "colors";
+
+        p.colors.forEach((c, idx) => {
+          const dot = document.createElement("span");
+          dot.style.backgroundColor = c.code;
+          if (idx === 0) dot.classList.add("active");
+          dot.addEventListener("click", () => {
+            img.src = c.image;
+            colors.querySelectorAll("span").forEach(x => x.classList.remove("active"));
+            dot.classList.add("active");
+          });
+          colors.appendChild(dot);
+        });
+
+        item.appendChild(img);
+        item.appendChild(name);
+        item.appendChild(desc);
+        item.appendChild(colors);
+        catalog.appendChild(item);
+      });
+    }
+
+    // Filtering
+    document.querySelectorAll(".filters button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filters button").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        const category = btn.dataset.category;
+
+        document.querySelectorAll(".product").forEach(prod => {
+          prod.style.display = (category === "all" || prod.dataset.category === category)
+            ? "block"
+            : "none";
+        });
+      });
+    });
+
+    // Modal
+    const modal = document.getElementById("imageModal");
+    const modalImg = document.getElementById("modalImg");
+    const closeModalBtn = document.getElementById("closeModal");
+
+    function openModal(src) {
+      modalImg.src = src;
+      modal.style.display = "flex";
+    }
+
+    closeModalBtn.addEventListener("click", () => {
+      modal.style.display = "none";
+    });
+
+    modal.addEventListener("click", e => {
+      if (e.target === modal) modal.style.display = "none";
+    });
+
+    loadCatalog();
+  </script>
+
+</body>
+</html>
